@@ -5,6 +5,27 @@
 Software Engineer at Ververica (the original creators of Apache Flink), researching GraalVM Native Image compilation for Flink — reducing startup latency and memory footprint for cloud-native stream processing. Pursuing an MSc in AI Engineering at the University of Passau. Background in fintech and payments engineering: reduced latency by 30% in a C++ trading engine and built fraud-detection pipelines processing 10M+ transactions/day.
 
 
+## Research: Master's Thesis
+
+### Island-Model Parallelism with Asynchronous LLM Guidance for Python Test Generation
+
+Master's thesis, AI Engineering, University of Passau, Chair of Software Engineering II (supervisor Prof. Dr. Gordon Fraser, advisor Lukas Krodinger), December 2026.
+
+Search-based test generators that ask an LLM for help stop and wait for every answer: synchronous DynaCodaMOSA was blocked for 64 % of its search time. I built pDynaCodaMOSA, eight DynaMOSA islands that keep searching while one asynchronous LLM worker sends each island test cases for its least-covered code. It reached 85.3 % branch coverage, the highest of the configurations evaluated and 8.1 points above the synchronous design, whose final coverage it reached a median of 188 seconds earlier. The work is merged into [Pynguin](https://github.com/se2p/pynguin), the open-source Python test generator.
+
+**What I built** (merge commits on Pynguin's public mirror)
+
+- LLDynaMOSA: CodaMOSA-style LLM stall recovery on DynaMOSA ([!447](https://github.com/se2p/pynguin/commit/c700028a2d50a4ce5d4f6fb2ca259f8b8e64dfdf))
+- The [island model](https://github.com/se2p/pynguin/tree/main/src/pynguin/islands) with goal-triggered migration and the asynchronous LLM worker ([!517](https://github.com/se2p/pynguin/commit/eefbdf02ac7de0d05bd98428e11c15f25f21ef3d))
+- Parsing of LLM test cases and LLM usage statistics ([!535](https://github.com/se2p/pynguin/commit/213c7c0cabe74f59ad68dd32a736f0303f5c8251))
+- Distinct island seeds and search-effort statistics ([!544](https://github.com/se2p/pynguin/commit/64e14dd67ea6adea2ab5cc725d77a1e234123425))
+- Robustness measures for island runs ([!552](https://github.com/se2p/pynguin/commit/422c6b8edc64ac213d4df55f5febd25297153835))
+- Corrections and options from the experiments ([!584](https://github.com/se2p/pynguin/commit/8d5c6bb1357eb64c1f2da36ebc248317a4395b34), [!585](https://github.com/se2p/pynguin/commit/58b08145fa89dc55d78fd19c9e6e11785e7ad79b), [!586](https://github.com/se2p/pynguin/commit/626f11bc57fd49d939c0eb0ed752bb9ca349cc9d), [!587](https://github.com/se2p/pynguin/commit/f18e0f486615395c0f37d04724136d4792469284), [!588](https://github.com/se2p/pynguin/commit/9b42be03ae80cd4f02ed557a8fe8deb5757d07fd), [!589](https://github.com/se2p/pynguin/commit/d491385c13ac28916c657c5c9df70d57a4e4c0cb), [!590](https://github.com/se2p/pynguin/commit/bbcb397e4ec56252432deae39efce265e10f2467)) and corrections of the asynchronous mode ([!601](https://github.com/se2p/pynguin/commit/37492c88b48fc5e37b43d18778e8cc17b3ac61c2), merged in a changed form by Lukas Krodinger)
+
+**Evaluation:** tuning study plus held-out evaluation on 389 modules of the CodaMOSA benchmark, about 123,000 runs, self-hosted Qwen3-Coder on vLLM.
+
+`Python` `Search-Based Software Testing` `LLMs` `Multiprocessing` `asyncio` `vLLM` `SLURM` `Open Source Contribution`
+
 ## Selected Engineering Work
 
 ### [AI Object Counting Platform](https://github.com/AliAkbarBaloch/AI-Object-Counting-Platform)
