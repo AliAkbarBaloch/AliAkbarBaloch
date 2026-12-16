@@ -9,7 +9,7 @@ Software Engineer at Ververica (the original creators of Apache Flink), research
 
 ### Island-Model Parallelism with Asynchronous LLM Guidance for Python Test Generation
 
-Master's thesis, AI Engineering, University of Passau, Chair of Software Engineering II (supervisor Prof. Dr. Gordon Fraser, advisor Lukas Krodinger), December 2026.
+Master's thesis, AI Engineering, University of Passau, Chair of Software Engineering II, December 2026.
 
 Search-based test generators that ask an LLM for help stop and wait for every answer: synchronous DynaCodaMOSA was blocked for 64 % of its search time. I built pDynaCodaMOSA, eight DynaMOSA islands that keep searching while one asynchronous LLM worker sends each island test cases for its least-covered code. It reached 85.3 % branch coverage, the highest of the configurations evaluated and 8.1 points above the synchronous design, whose final coverage it reached a median of 188 seconds earlier. The work is merged into [Pynguin](https://github.com/se2p/pynguin), the open-source Python test generator.
 
